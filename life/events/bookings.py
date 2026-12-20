@@ -38,7 +38,7 @@ def book_session (user, session_id, quantity):
 
     #adds to the debit transaction to the wallet page also
     payment = WalletTransaction.objects.create(wallet = wallet, 
-                                            type ="DEBIT",
+                                            type=WalletTransaction.Type.DEBIT,
                                               amount = total,
                                                 balance_after = wallet.balance,)
 
@@ -67,10 +67,9 @@ def consume_ticket(organization, ticket_id):
     except Ticket.DoesNotExist:
         raise ValueError("That ticket does not exist.")
 
-    if ticket.status != "ACTIVE":
+    if ticket.status !=Ticket.Status.ACTIVE:
         raise ValueError("This ticket has already been consumed")
-    ticket.status = "CONSUMED"
-    ticket.save()
+    ticket.status =  Ticket.Status.CONSUMED
     return ticket
 
 @transaction.atomic

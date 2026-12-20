@@ -145,8 +145,8 @@ class AnalyticsView(LoginRequiredMixin, UserPassesTestMixin, TemplateView):
         tickets = Ticket.objects.filter(booking__session__event__organization = organization)
         bookings = Booking.objects.filter(session__event__organization = organization)
         context["ticketstotal"]=tickets.count()
-        context["ticketsactive"] =tickets.filter(status="ACTIVE").count()
-        context["ticketsconsumed"] =tickets.filter(status="CONSUMED").count()
+        context["ticketsactive"] =tickets.filter(status=Ticket.Status.ACTIVE).count()
+        context["ticketsconsumed"] =tickets.filter(status=Ticket.Status.ACTIVE).count()
         context["bookingstotal"] = bookings.count()
         context["revenue"] = bookings.aggregate(total=Sum("totalprice"))["total"]
         seats = Session.objects.filter(event__organization=organization).aggregate(booked=Sum("seats_booked"), capacity=Sum("capacity"))

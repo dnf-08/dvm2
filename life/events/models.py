@@ -80,9 +80,11 @@ class Ticket(models.Model):
     """
     The ticket model decribes the unique entry passes a user has for a session oo an event.
     """
-    status_choices = [("ACTIVE", "Active"),("CONSUMED", "Consumed"),] #done like this cause its stored as (value stored in db, value shown to user)
+    class Status(models.TextChoices):
+        ACTIVE = "ACTIVE", "Active"
+        CONSUMED = "CONSUMED", "Consumed" #done like this cause its stored as (value stored in db, value shown to user)
     booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name="tickets")#CASCADE is used to ensure that when a booking is delted it's corresponding tickets would also be deleted
     ticketcode = models.UUIDField(default =uuid.uuid4) #uuid will generate a random code for each ticket. uuid4 is completely random
-    status = models.CharField(max_length=10, choices=status_choices, default="ACTIVE")
+    status = models.CharField(max_length=10, choices=Status.choices, default="ACTIVE")
     def __str__(self):
             return f"{self.booking.user} has booked {self.booking.session.event.title}, the status of the ticket is {self.status}"

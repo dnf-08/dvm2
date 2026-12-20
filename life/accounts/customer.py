@@ -31,7 +31,7 @@ def creditwallet(user, amount):
     wallet.balance += amount
     wallet.save()
     return WalletTransaction.objects.create(wallet = wallet, 
-                                            type ="credit",
+                                            type=WalletTransaction.Type.CREDIT,
                                               amount = amount,
                                                 balance_after = wallet.balance,)
 

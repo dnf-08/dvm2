@@ -12,8 +12,8 @@
         <td>{{ticket.booking.created_at}}</td>
         <td>{{ ticket.booking.session.event.title }}</td>
         <td>{{ ticket.booking.session.start_time}}</td>
-        <td>{{ticket.status}}</td>
-        <td>{%if ticket.status == "ACTIVE"%}
+        <td>{{ ticket.get_status_display }}</td>
+        <td>{% if ticket.status == ticket.Status.ACTIVE %}
             <form method="post" action="{% url 'ticket_consume' ticket.pk %}">
             {% csrf_token %}
             <button>Mark consumed</button>

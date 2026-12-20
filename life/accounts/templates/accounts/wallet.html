@@ -11,7 +11,7 @@
   {% for inf in transactions %}
   <tr>
     <td>{{ inf.created_at}}</td>
-    <td>{{ inf.type }}</td>
+    <td>{{ inf.get_type_display }}</td>
     <td>{{ inf.amount }}</td>
     <td>{{inf.balance_after }}</td>
   </tr>

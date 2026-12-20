@@ -42,8 +42,10 @@ class WalletTransaction(models.Model):
         When the user gains money its credit and when they lose money its labeled as debit.
     """
     wallet = models.ForeignKey(Wallet, on_delete=models.PROTECT, related_name="transactions")
-    wchoices = [("CREDIT", "Credit"), ("DEBIT", "Debit")]
-    type = models.CharField(max_length= 10, choices= wchoices)
+    class Type(models.TextChoices):
+        CREDIT = "CREDIT", "Credit"  
+        DEBIT = "DEBIT", "Debit"
+    type = models.CharField(max_length= 10, choices= Type.choices)
     amount =models.DecimalField(max_digits=10, decimal_places=2, default=0)
     balance_after = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     created_at = models.DateTimeField(auto_now_add=True)

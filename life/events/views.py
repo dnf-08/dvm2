@@ -69,4 +69,4 @@ class TicketListView(LoginRequiredMixin, UserPassesTestMixin, ListView):
 
     def get_queryset(self):
         return Ticket.objects.filter(
-            booking__user=self.request.user, status="ACTIVE").order_by("-booking__created_at")
+            booking__user=self.request.user, status=Ticket.Status.ACTIVE).order_by("-booking__created_at")
