@@ -78,7 +78,7 @@ def create_session(event, form):
     Used to create sessions of a particular event
     """
     event = Event.objects.select_for_update().get(pk = event.pk)
-    if event.kind == 'TICKET' and event.sessions.exists():
+    if event.kind == Event.Kind.TICKET and event.sessions.exists():
         raise ValueError("Ticketed events only occur once")
     form.instance.event = event
     return form.save()

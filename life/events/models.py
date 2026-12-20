@@ -17,8 +17,11 @@ class Event(models.Model):
     organization = models.ForeignKey("accounts.Organization", on_delete=models.CASCADE, related_name = "events")
     title = models.CharField(max_length = 50)
     description = models.TextField()
-    kchoices = [("TICKET", "Ticket"), ("SLOT", "Slot")]
-    kind = models.CharField(max_length = 10, choices=kchoices)
+    class Kind(models.TextChoices):
+        TICKET = "TICKET","Ticket"  
+        SLOT = "SLOT", "Slot"
+
+    kind = models.CharField(max_length=10, choices=Kind.choices)
     venue =models.CharField(max_length=50)
 
     #__str__ is a special method which would return a human readable representation of an object
