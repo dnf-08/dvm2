@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 import uuid
+from django.core.validators import MinValueValidator
 # Create your models here.
 
 class Event(models.Model):
@@ -39,8 +40,8 @@ class Session(models.Model):
     event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="sessions")
     start_time = models.DateTimeField()
     end_time = models.DateTimeField() 
-    capacity = models.IntegerField()
-    price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    capacity = models.IntegerField(validators=[MinValueValidator(1)])
+    price = models.DecimalField(max_digits=10, decimal_places=2, default=0, validators=[MinValueValidator(0)])
     seats_booked = models.IntegerField(default= 0)
     #here class Meta is being used to ensure that seat booked will never be greater than capacity for the event.
     #this is done using the Q object(which is used to wrap a condition) 
@@ -48,7 +49,9 @@ class Session(models.Model):
     class Meta:
         constraints= [
             models.CheckConstraint(condition = models.Q(seats_booked__lte= models.F("capacity")), 
-            name = "seat_booked_lte")
+            name = "seat_booked_lte"),
+            models.CheckConstraint(condition=models.Q(capacity__gte=1), name="session_capacity_gte1"),
+            models.CheckConstraint(condition=models.Q(price__gte=0), name="session_price_gte0"),
             ]
     def duration(self):
          return self.end_time - self.start_time
