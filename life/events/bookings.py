@@ -70,6 +70,7 @@ def consume_ticket(organization, ticket_id):
     if ticket.status !=Ticket.Status.ACTIVE:
         raise ValueError("This ticket has already been consumed")
     ticket.status =  Ticket.Status.CONSUMED
+    ticket.save()
     return ticket
 
 @transaction.atomic
