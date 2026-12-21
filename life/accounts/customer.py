@@ -2,6 +2,13 @@ from django.contrib.auth.models import Group
 from django.contrib.auth import get_user_model
 from django.db import transaction #django databse's transaction tools
 from .models import Wallet, WalletTransaction,Organization
+from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
+
+@transaction.atomic
+def setupcustomer(user):
+    user.groups.add(Group.objects.get(name = "Customer")) #adds the new user to the Customer group created in the migration
+    Wallet.objects.create(user = user) #creates a wallet for the use rwith default balance 0
+
 
 #transaction.atomic is used so that if any line fails, everything done so far will get rollbacked
 @transaction.atomic
@@ -12,9 +19,9 @@ def createcustomer(form):
 
     """
     user = form.save() #form is from the signup view
-    user.groups.add(Group.objects.get(name = "Customer")) #adds the new user to the Customer group created in the migration
-    Wallet.objects.create(user = user) #creates a wallet for the use rwith default balance 0
+    setupcustomer(user)
     return user
+
 
 @transaction.atomic
 def creditwallet(user, amount):
@@ -47,3 +54,10 @@ def createorganisation(name, username ,password):
     user.groups.add(Group.objects.get(name="Organization"))
     return Organization.objects.create(user = user, name =name)
 
+#for google signin, this will give users which come via google sign in their own wallet
+class CustomerSocialAdapter(DefaultSocialAccountAdapter):
+    @transaction.atomic
+    def save_user(self, request, sociallogin, form=None):
+        user = super().save_user(request, sociallogin, form)
+        setupcustomer(user)
+        return user

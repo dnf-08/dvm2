@@ -165,3 +165,4 @@ SOCIALACCOUNT_PROVIDERS = {
         "SCOPE": ["profile", "email"],
     }
 }
+SOCIALACCOUNT_ADAPTER = "accounts.customer.CustomerSocialAdapter"
