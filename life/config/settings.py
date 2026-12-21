@@ -48,6 +48,10 @@ INSTALLED_APPS = [
     "accounts", 
     "events",
     "dashboard",
+    "allauth",
+    "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
 ]
 
 MIDDLEWARE = [
@@ -58,6 +62,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "allauth.account.middleware.AccountMiddleware",
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -147,3 +152,16 @@ if DEBUG:
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "login"
+
+#for the google sign in, allauth looks for this
+SOCIALACCOUNT_PROVIDERS = {
+    "google": {
+        "APPS": [
+            {
+                "client_id": os.environ["GOOGLE_CLIENT_ID"],
+                "secret": os.environ["GOOGLE_CLIENT_SECRET"],
+            }
+        ],
+        "SCOPE": ["profile", "email"],
+    }
+}
