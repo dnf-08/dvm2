@@ -39,7 +39,7 @@ def creditwallet(user, amount):
     #with only have the first request is commited then only the second will also be credited to the wallet
 
     if amount + wallet.balance >= max:
-        raise ValueError("the maximum balance of a wallet is", max, " and it can't be exceeded")
+        raise ValueError(f"the maximum balance of a wallet is {max} and it can't be exceeded")
     
     wallet.balance += amount
     wallet.save()
