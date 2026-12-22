@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import login
+from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin 
 from django.views.generic import FormView, ListView, TemplateView
@@ -55,7 +56,11 @@ class AddMoneyView(LoginRequiredMixin, UserPassesTestMixin, FormView):
         return self.request.user.groups.filter(name="Customer").exists()
 
     def form_valid(self, form):
-        creditwallet(self.request.user, form.cleaned_data["amount"])
+        try:
+            creditwallet(self.request.user, form.cleaned_data["amount"])
+        except ValueError as e:
+            messages.error(self.request, str(e))
+            return self.form_invalid(form)
         return super().form_valid(form)
 
     #privacy page just for google sign in

@@ -3,6 +3,7 @@ from django.contrib.auth import get_user_model
 from django.db import transaction #django databse's transaction tools
 from .models import Wallet, WalletTransaction,Organization
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
+from decimal import Decimal
 
 @transaction.atomic
 def setupcustomer(user):
@@ -22,7 +23,7 @@ def createcustomer(form):
     setupcustomer(user)
     return user
 
-
+max = Decimal(99999999.99)
 @transaction.atomic
 def creditwallet(user, amount):
     """
@@ -32,6 +33,8 @@ def creditwallet(user, amount):
     """
     if amount <= 0:
         raise ValueError("amount can't be negatve")
+    if amount + wallet.balance >= max:
+        raise ValueError("the maximum balance of a wallet is", max, " and it can't be exceeded")
     wallet = Wallet.objects.select_for_update().get(user = user) #fetch the user's wallet data and lock the row until this transaction is done
     #the lock system is reqd over here as if two credits occur at once, they both would read the initial value and hence wouldnt giver a correct final value, 
     #with only have the first request is commited then only the second will also be credited to the wallet
