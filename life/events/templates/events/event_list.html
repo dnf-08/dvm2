@@ -17,6 +17,7 @@
       {% if event.kind == event.Kind.SLOT %}<td>{{ session.duration }}</td>{% endif %}  
       <td>{{ session.price }}</td>
       <td>{{ session.remaining }} / {{ session.capacity }}</td>
+      {% if not user.organization %}
       <td>
           <form method = "post" action = "{%url 'book_session' session.pk %}">
               {%csrf_token%}
@@ -29,6 +30,7 @@
               {% endif %}
           </form>
       </td>
+      {% endif %}
     </tr>
     <!--this empty refers to when a particular event has no sessions related to it-->
     {% empty %}
