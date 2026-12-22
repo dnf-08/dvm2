@@ -33,11 +33,14 @@ def creditwallet(user, amount):
     """
     if amount <= 0:
         raise ValueError("amount can't be negatve")
-    if amount + wallet.balance >= max:
-        raise ValueError("the maximum balance of a wallet is", max, " and it can't be exceeded")
+
     wallet = Wallet.objects.select_for_update().get(user = user) #fetch the user's wallet data and lock the row until this transaction is done
     #the lock system is reqd over here as if two credits occur at once, they both would read the initial value and hence wouldnt giver a correct final value, 
     #with only have the first request is commited then only the second will also be credited to the wallet
+
+    if amount + wallet.balance >= max:
+        raise ValueError("the maximum balance of a wallet is", max, " and it can't be exceeded")
+    
     wallet.balance += amount
     wallet.save()
     return WalletTransaction.objects.create(wallet = wallet, 
