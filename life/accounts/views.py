@@ -2,7 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin 
-from django.views.generic import FormView, ListView
+from django.views.generic import FormView, ListView, TemplateView
 #LoginRequiredMixin ensures a user is logged in before accessing the view (checks if it's authenticated)
 #UsedPassesTestMixin will check if the user passes the test_func which is defined
 from django.urls import reverse_lazy 
@@ -57,3 +57,7 @@ class AddMoneyView(LoginRequiredMixin, UserPassesTestMixin, FormView):
     def form_valid(self, form):
         creditwallet(self.request.user, form.cleaned_data["amount"])
         return super().form_valid(form)
+
+    #privacy page just for google sign in
+class Privacy(TemplateView):
+    template_name = "privacy.html"
